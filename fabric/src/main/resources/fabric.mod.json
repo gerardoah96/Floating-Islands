@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "floatingislands",
+  "version": "${version}",
+  "name": "Floating Islands",
+  "description": "Floating islands torn from the ground, held down by great chains.",
+  "authors": [
+    "Gerardo"
+  ],
+  "license": "All-Rights-Reserved",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "dev.floatingislands.fabric.FloatingIslandsFabric"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

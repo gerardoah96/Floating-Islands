@@ -1,0 +1,35 @@
+plugins {
+    id 'net.neoforged.moddev'
+}
+
+base {
+    archivesName = "floating-islands-neoforge-${minecraft_version}"
+}
+
+// The shared code is compiled straight into this jar.
+sourceSets.main.java.srcDir project(':common').file('src/main/java')
+sourceSets.main.resources.srcDir project(':common').file('src/main/resources')
+
+neoForge {
+    version = neoforge_version
+    runs {
+        client { client() }
+        server {
+            server()
+            programArgument '--nogui'
+        }
+    }
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+processResources {
+    var props = [version: project.version, neoforge_version: neoforge_version, minecraft_version: minecraft_version]
+    inputs.properties props
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand props
+    }
+}

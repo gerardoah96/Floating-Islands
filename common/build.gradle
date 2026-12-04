@@ -1,0 +1,20 @@
+plugins {
+    id 'net.neoforged.moddev'
+}
+
+// Plain Minecraft only: anything loader-specific lives in the fabric and neoforge projects.
+neoForge {
+    neoFormVersion = neo_form_version
+}
+
+// Checks the island generator on its own, without starting the game: gradlew :common:coreCheck
+tasks.register('coreCheck', JavaExec) {
+    group = 'verification'
+    description = 'Runs the generator checks (limits, repeatability, shape rules).'
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dev.floatingislands.core.CoreCheck'
+    maxHeapSize = '3g'
+}
+
+// The common project makes no jar of its own; the loader projects compile its code into theirs.
+tasks.named('jar') { enabled = false }

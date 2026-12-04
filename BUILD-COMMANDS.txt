@@ -1,0 +1,18 @@
+Floating Islands - how to build (Windows PowerShell)
+
+1. Open PowerShell in this folder (the one with gradlew.bat).
+
+2. Point the build at Java 21 (only for this PowerShell window):
+
+   $env:JAVA_HOME = "C:\Program Files\Eclipse Adoptium\jdk-21.0.13.1+2"
+
+3. Build:
+
+   .\gradlew.bat build
+
+The jars end up in:
+   neoforge\build\libs\floating-islands-neoforge-1.21.1-<version>.jar   (the one for the Cobblemon pack)
+   fabric\build\libs\floating-islands-fabric-1.21.1-<version>.jar
+
+If Java gets updated and the folder name changes, look in C:\Program Files\Eclipse Adoptium\ for the jdk-21... folder
+and change the path in step 2 to match.
